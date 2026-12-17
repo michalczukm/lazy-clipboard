@@ -37,7 +37,7 @@ private struct TrialView: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(dark ? "Włącz jasny motyw" : "Włącz ciemny motyw")
                 }
-                if scenePhase == .active {
+                if scenePhase == .active, !trial.isOverdue() {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(message.title)
                             .font(LazyTheme.heading)
@@ -54,7 +54,7 @@ private struct TrialView: View {
                         separator
                     }
                     controls
-                    Label("Próba trwa do 2 minut. Dane z próby pozostają wyłącznie w pamięci aplikacji. Zamknięcie aplikacji usuwa wynik.", systemImage: "lock")
+                    Label("Na próbę masz 2 minuty. Każdy odczyt pozostaje tylko w pamięci aplikacji przez maksymalnie 72 godziny. Nowa próba lub zakończenie aplikacji usuwa wynik wcześniej.", systemImage: "lock")
                         .font(LazyTheme.caption)
                         .foregroundStyle(theme.muted)
                         .lineSpacing(2)
@@ -67,10 +67,10 @@ private struct TrialView: View {
         .foregroundStyle(theme.ink)
         .background(theme.paper)
         .preferredColorScheme(dark ? .dark : .light)
-        .task(id: trial.deadline) {
-            guard trial.phase == .ready else { return }
+        .task(id: trial.nextDeadline) {
+            guard let deadline = trial.nextDeadline else { return }
             do {
-                try await Task.sleep(until: trial.deadline, clock: .continuous)
+                try await Task.sleep(until: deadline, clock: .continuous)
             } catch {
                 return
             }
@@ -79,9 +79,12 @@ private struct TrialView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .background {
                 trial.didLeave()
-            } else if phase == .active, trial.phase == .measuring {
-                sampleClipboard()
-                trial.finish()
+            } else if phase == .active {
+                trial.expireIfNeeded()
+                if trial.phase == .measuring {
+                    sampleClipboard()
+                    trial.finish()
+                }
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIPasteboard.changedNotification)) { _ in
@@ -115,11 +118,14 @@ private struct TrialView: View {
                 .font(LazyTheme.semibold)
             Spacer(minLength: 0)
             if trial.phase == .finished {
-                if let position = trial.readings.firstIndex(of: marker) {
-                    Label("Odczyt \(position + 1)", systemImage: "checkmark.circle.fill")
+                let positions = trial.positions(of: marker)
+                if !positions.isEmpty {
+                    let numbers = positions.map { String($0) }.joined(separator: ", ")
+                    Label(positions.count == 1 ? "Odczyt \(numbers)" : "Odczyty \(numbers)", systemImage: "checkmark.circle.fill")
                         .foregroundStyle(theme.accent)
                 } else {
-                    Text("Brak odczytu").foregroundStyle(theme.muted)
+                    Text(trial.expiredCount > 0 ? "Brak danych" : "Brak odczytu")
+                        .foregroundStyle(theme.muted)
                 }
             } else {
                 Text("\(number)").foregroundStyle(theme.muted)
@@ -149,6 +155,11 @@ private struct TrialView: View {
                 "Czas próby minął",
                 "Rozpocznij nową próbę i wróć do aplikacji w ciągu dwóch minut."
             )
+        case .finished where trial.expiredCount > 0:
+            if trial.readings.isEmpty {
+                return ("Wynik wygasł", "Od ostatniego odczytu minęły 72 godziny. Możesz powtórzyć próbę.")
+            }
+            return ("Część wyniku wygasła", "Pozostały tylko odczyty z ostatnich 72 godzin. Numery wskazują ich pierwotną kolejność.")
         case .finished where trial.complete:
             return (
                 "Odczytano wszystkie trzy",
@@ -166,15 +177,14 @@ private struct TrialView: View {
     }
 
     private var controls: some View {
-        let waiting = trial.phase == .ready || trial.phase == .measuring
-        return Button {
-            if waiting {
+        Button {
+            if trial.isRunning {
                 trial = Trial()
             } else {
                 trial.start(revision: UIPasteboard.general.changeCount)
             }
         } label: {
-            Text(waiting ? "Anuluj próbę" : (trial.phase == .idle ? "Rozpocznij próbę" : "Powtórz próbę"))
+            Text(trial.isRunning ? "Anuluj próbę" : (trial.phase == .idle ? "Rozpocznij próbę" : "Powtórz próbę"))
                 .font(LazyTheme.semibold)
                 .foregroundStyle(theme.onAction)
                 .padding(12)

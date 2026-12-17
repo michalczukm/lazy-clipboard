@@ -19,3 +19,7 @@ Czas od uruchomienia Lazy Clipboard do zakończenia procesu aplikacji. Samo zawi
 **Historia**
 
 Lista **kopii** z bieżącej **sesji** w kolejności kopiowania. Pełna historia obejmuje również kopie nadpisane przed powrotem do aplikacji.
+
+**Retencja odczytu**
+
+Maksymalny czas zachowania pojedynczego odczytu z próby. Biegnie osobno od chwili rozpoznania każdej wartości testowej, również podczas zawieszenia aplikacji.

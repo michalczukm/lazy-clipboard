@@ -35,15 +35,17 @@ Pełny wynik wymaga trzech osobnych odczytów w kolejności kopiowania. Jeśli w
 
 ## Historia tylko w pamięci
 
-Jedynym miejscem na odczytane treści i historię jest pamięć RAM procesu Lazy Clipboard. Po przełączeniu do innej aplikacji historia pozostaje dostępna, dopóki proces działa. Jeśli zamkniesz aplikację lub iOS zakończy jej proces, kolejna sesja zacznie się z pustą historią. Zawartością systemowego schowka nadal zarządza iOS.
+Na wykonanie próby masz **2 minuty**. Każde rozpoznane oznaczenie testowe wygasa osobno po **72 godzinach od odczytu**. Kolejny odczyt nie przedłuża życia poprzednich. Do limitu wlicza się czas uśpienia telefonu. Zmiana daty lub strefy czasowej nie wpływa na termin.
 
-W trakcie próby prototyp sprawdza schowek po otrzymaniu powiadomienia o zmianie i przy powrocie do aplikacji. Porównuje odczyty z trzema znanymi wartościami. W pamięci pozostają wyłącznie ich oznaczenia oraz stan próby. Nowa próba zeruje wynik. Aplikacja nie przekazuje treści do żadnego innego miejsca, nawet tymczasowo lub po zaszyfrowaniu. Nie używa sieci i nie zmienia systemowego schowka. Gdy aplikacja traci aktywność, ukrywa treść próby przed [utworzeniem podglądu przez iOS](https://developer.apple.com/documentation/uikit/preparing-your-ui-to-run-in-the-background).
+Wynik istnieje wyłącznie w RAM procesu Lazy Clipboard. Nowa próba zeruje go od razu. Samo przejście do innej aplikacji nie kończy sesji. Jeśli iOS zawiesi proces, aplikacja usunie przeterminowane odczyty po wznowieniu, zanim pokaże wynik. Jeśli iOS zakończy proces, wymusisz zamknięcie aplikacji albo wyłączysz telefon, kolejna sesja zacznie się bez wyniku. Limit nie zmienia zawartości schowka systemowego iOS.
 
-**Test na iPhonie.** Po uzyskaniu wyniku otwórz przełącznik aplikacji. Sprawdź, czy podgląd Lazy Clipboard ukrywa wiersze testowe i wynik. Przełącz się do Notatek i wróć. Jeśli proces nadal działa, wynik powinien być widoczny. Następnie zamknij Lazy Clipboard, przesuwając kartę aplikacji w górę w przełączniku aplikacji. Uruchom ją ponownie. Powinien pojawić się ekran „Test trzech kopii” bez poprzedniego wyniku, nawet jeśli w schowku nadal jest `gamma`.
+W trakcie próby prototyp sprawdza schowek po otrzymaniu powiadomienia o zmianie i przy powrocie do aplikacji. Porównuje odczyty z trzema znanymi wartościami. W pamięci pozostają wyłącznie ich oznaczenia oraz stan próby. Aplikacja nie przekazuje treści do żadnego innego miejsca, nawet tymczasowo lub po zaszyfrowaniu. Nie używa sieci i nie zmienia systemowego schowka. Gdy aplikacja traci aktywność, ukrywa treść próby przed [utworzeniem podglądu przez iOS](https://developer.apple.com/documentation/uikit/preparing-your-ui-to-run-in-the-background).
+
+**Test na iPhonie.** Po uzyskaniu wyniku otwórz przełącznik aplikacji. Sprawdź, czy podgląd Lazy Clipboard ukrywa wiersze testowe i wynik. Przełącz się do Notatek i wróć. Jeśli proces nadal działa, wynik powinien pokazać tylko niewygasłe odczyty. Następnie zamknij Lazy Clipboard, przesuwając kartę aplikacji w górę w przełączniku aplikacji. Uruchom ją ponownie. Powinien pojawić się ekran „Test trzech kopii” bez poprzedniego wyniku, nawet jeśli w schowku nadal jest `gamma`.
 
 ## Projekt i testy
 
-Wybierz symulator iPhone’a i uruchom **⌘U** w Xcode. Testy sprawdzają rozpoznawanie i kolejność odczytów, limit czasu i ignorowanie zmian poza próbą. Zachowanie iOS w tle wymaga próby na telefonie.
+Wybierz symulator iPhone’a i uruchom **⌘U** w Xcode. Testy sprawdzają rozpoznawanie i kolejność odczytów, limit dwóch minut, wygasanie odczytów po 72 godzinach oraz ignorowanie zmian poza próbą. Zachowanie iOS w tle wymaga próby na telefonie.
 
 Kolory, odstępy i fonty Atkinson Hyperlegible Next pochodzą z [lazy-theme](https://github.com/michalczukm/lazy-theme/tree/b7dff08a598a5244aa603dbff16601b1a9f530c0). [Licencja motywu](LazyClipboard/LazyTheme-LICENSE.txt) i [licencja fontów](LazyClipboard/Fonts/OFL.txt) są dołączone do aplikacji.
 

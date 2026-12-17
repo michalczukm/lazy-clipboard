@@ -4,7 +4,7 @@ title: Sprawdzić trzy kolejne kopie na własnym iPhonie
 status: todo
 priority: medium
 created: 2026-12-17T12:23:00.906661594+01:00
-updated: 2026-12-17T12:39:40.919664477+01:00
+updated: 2026-12-17T14:12:05.137773254+01:00
 tags:
     - ios
     - prototype
@@ -29,12 +29,12 @@ Po powrocie z Notatek chcę sprawdzić, które z trzech kolejnych kopii iOS udos
 - [x] Test logiki odróżnia trzy rzeczywiste odczyty od jednej końcowej wartości. Powtórzenie powiadomienia, wieloelementowa kopia i brak dostępu nie dają fałszywego sukcesu.
 - [ ] Próba na urządzeniu bez debuggera według [scenariusza](../../README.md#jak-rozpoznać-pełną-historię) i odnotowanie wyniku bez treści schowka.
 - [ ] Podgląd w przełączniku aplikacji nie pokazuje wierszy testowych ani wyniku próby.
-- [ ] [Test pamięci](../../README.md#historia-tylko-w-pamięci) na iPhonie potwierdza, że wynik pozostaje widoczny po powrocie do tej samej sesji i znika po zakończeniu procesu.
+- [ ] [Test pamięci](../../README.md#historia-tylko-w-pamięci) na iPhonie potwierdza, że niewygasły wynik pozostaje widoczny po powrocie do tej samej sesji i znika po zakończeniu procesu.
 
 Brak zależności. Wynik pojedynczej próby nie rozstrzyga niezawodności pełnej historii z zadania 2.
 
 ## Stan weryfikacji
 
-7 testów logiki przeszło w Swift 6.2.3 na Linuxie. Zweryfikowano składnię Swift oraz strukturę projektu, zasoby i schemat Xcode. Na VPS nie ma Xcode ani iPhone’a.
+Testy logiki próby przeszły w Swift 6.2.3 na Linuxie. Zweryfikowano składnię Swift oraz strukturę projektu, zasoby i schemat Xcode. Na VPS nie ma Xcode ani iPhone’a.
 
 Następny krok to [instalacja z Xcode na iPhonie](../../README.md#instalacja-na-własnym-iphonie) i sprawdzenie próby na iPhonie. Odnotuj jedynie wersję iOS, czas spędzony w Notatkach, liczbę odczytów i zgodność kolejności. Nie dołączaj treści schowka ani zrzutów ekranu.
