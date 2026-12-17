@@ -12,6 +12,10 @@ Tekst lub link przekazany do **schowka** w jednej operacji kopiowania. Dwukrotne
 
 Bieżąca zawartość dostępna do wklejenia. Jedna operacja może umieścić w nim kilka elementów naraz.
 
+**Sesja**
+
+Czas od uruchomienia Lazy Clipboard do zakończenia procesu aplikacji. Samo zawieszenie aplikacji przez iOS nie kończy sesji.
+
 **Historia**
 
-Uporządkowany w czasie zapis **kopii**. Pełna historia zawiera też kopie, które zostały nadpisane przed ponownym otwarciem aplikacji.
+Lista **kopii** z bieżącej **sesji** w kolejności kopiowania. Pełna historia obejmuje również kopie nadpisane przed powrotem do aplikacji.

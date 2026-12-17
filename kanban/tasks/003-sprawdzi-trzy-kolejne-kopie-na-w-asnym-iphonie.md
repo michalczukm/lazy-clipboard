@@ -4,7 +4,7 @@ title: Sprawdzić trzy kolejne kopie na własnym iPhonie
 status: todo
 priority: medium
 created: 2026-12-17T12:23:00.906661594+01:00
-updated: 2026-12-17T12:31:39.23794685+01:00
+updated: 2026-12-17T12:37:00.377068357+01:00
 tags:
     - ios
     - prototype
@@ -28,6 +28,7 @@ Po powrocie z Notatek chcę sprawdzić, które z trzech kolejnych kopii iOS udos
 - [x] Interfejs stosuje lokalne fonty i paletę lazy-theme. Odczyt dotyczy tylko uruchomionej próby. Aplikacja nie przechowuje obcych treści, nie modyfikuje schowka i nie korzysta z sieci.
 - [x] Test logiki odróżnia trzy rzeczywiste odczyty od jednej końcowej wartości. Powtórzenie powiadomienia, wieloelementowa kopia i brak dostępu nie dają fałszywego sukcesu.
 - [ ] Próba na urządzeniu bez debuggera według [scenariusza](../../README.md#jak-rozpoznać-pełną-historię) i zapis wyniku.
+- [ ] [Test pamięci](../../README.md#historia-tylko-w-pamięci) na iPhonie potwierdza, że wynik pozostaje widoczny po powrocie do tej samej sesji i znika po zakończeniu procesu.
 
 Brak zależności. Wynik pojedynczej próby nie rozstrzyga niezawodności pełnej historii z zadania 2.
 

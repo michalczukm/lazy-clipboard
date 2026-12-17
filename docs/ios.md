@@ -14,6 +14,10 @@ Schowek może zawierać wiele elementów naraz. [`UIPasteboard.items`](https://d
 
 ## Dane tylko na iPhonie
 
-[Uniwersalny schowek](https://support.apple.com/en-gb/guide/iphone/iph220ea8dca/ios) może przenosić kopie między urządzeniami. Aplikacja może ustawić [`localOnly`](https://developer.apple.com/documentation/uikit/uipasteboard/optionskey/localonly) przy [własnym zapisie](https://developer.apple.com/documentation/uikit/uipasteboard). Nie kontroluje w ten sposób kopii z Safari. Osobną kwestią jest przechowywanie historii. Apple zastrzega, że [`isExcludedFromBackup` nie gwarantuje wykluczenia danych z kopii zapasowej](https://developer.apple.com/documentation/foundation/optimizing-your-app-s-data-for-icloud-backup).
+[Uniwersalny schowek](https://support.apple.com/en-gb/guide/iphone/iph220ea8dca/ios) może przenosić kopie między urządzeniami. Aplikacja może ustawić [`localOnly`](https://developer.apple.com/documentation/uikit/uipasteboard/optionskey/localonly) przy [własnym zapisie](https://developer.apple.com/documentation/uikit/uipasteboard). Nie kontroluje w ten sposób kopii z Safari.
+
+Prototyp trzyma wynik próby wyłącznie w RAM. Ta sama zasada dotyczy planowanej historii. [Wykluczenie pliku z kopii zapasowej](https://developer.apple.com/documentation/foundation/optimizing-your-app-s-data-for-icloud-backup) nie spełnia wymogu, ponieważ plik nadal trafia na dysk.
+
+[Zawieszenie aplikacji](https://developer.apple.com/documentation/uikit/preparing-your-ui-to-run-in-the-background) wstrzymuje wykonywanie kodu. Zachowanie wcześniejszych odczytów w RAM nie pozwala odzyskać treści nadpisanych w czasie zawieszenia.
 
 Stan na 17 grudnia 2026 r. Sprawdzono [listę wydań Apple](https://support.apple.com/pl-pl/100100), publiczną dokumentację API oraz informacje o [SDK iOS 27.3](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_3-release-notes) i [27.4 beta](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_4-release-notes). Wnioski opierają się na dokumentacji. Nie przeprowadzono testów na urządzeniu ani w Xcode.

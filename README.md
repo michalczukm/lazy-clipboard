@@ -1,6 +1,6 @@
 # Lazy Clipboard
 
-Eksperyment w SwiftUI dla iPhone’a z iOS 17 lub nowszym. Pokazuje, które z trzech kopii wykonanych w Notatkach aplikacja zdołała odczytać. Celem projektu pozostaje pełna lokalna historia tekstów i linków, podobna do historii schowka w Raycast na macOS.
+Eksperyment w SwiftUI dla iPhone’a z iOS 17 lub nowszym. Pokazuje, które z trzech kopii wykonanych w Notatkach aplikacja zdołała odczytać. Celem projektu pozostaje pełna historia tekstów i linków z bieżącej sesji, podobna do historii schowka w Raycast na macOS.
 
 **Ograniczenie iOS.** System może zawiesić aplikację w tle. Po wznowieniu nie udostępnia jej nadpisanych treści. [Analiza dokumentacji Apple](docs/ios.md) opisuje również działanie Skrótów i klawiatur.
 
@@ -33,7 +33,13 @@ gamma
 
 Pełny wynik wymaga trzech osobnych odczytów w kolejności kopiowania. Jeśli widać jedynie `gamma`, aplikacja uzyskała tylko końcową wartość. Liczba zmian nie pozwala odzyskać wcześniejszych kopii. Brak odczytu może też oznaczać brak dostępu. Pojedynczy sukces nie dowodzi niezawodności. Jeśli po powrocie widać ekran startowy, proces mógł zostać zakończony i próbę trzeba powtórzyć.
 
-**Prywatność.** Próba sprawdza bieżącą zawartość schowka po otrzymaniu powiadomienia o zmianie i przy powrocie do aplikacji. Porównuje odczyt z trzema znanymi wartościami. W pamięci pozostają wyłącznie ich oznaczenia oraz stan próby. Nowa próba zeruje wynik. Aplikacja nie używa sieci, nie zapisuje historii na dysku i nie zmienia schowka. Systemowy Uniwersalny schowek działa niezależnie.
+## Historia tylko w pamięci
+
+Lazy Clipboard ma przechowywać historię wyłącznie w RAM. Po przełączeniu do innej aplikacji historia pozostaje dostępna, dopóki proces działa. Jeśli zamkniesz aplikację lub iOS zakończy jej proces, kolejna sesja zacznie się z pustą historią. Zawartością systemowego schowka nadal zarządza iOS.
+
+W trakcie próby prototyp sprawdza schowek po otrzymaniu powiadomienia o zmianie i przy powrocie do aplikacji. Porównuje odczyty z trzema znanymi wartościami. W pamięci pozostają wyłącznie ich oznaczenia oraz stan próby. Nowa próba zeruje wynik. Aplikacja nie zapisuje treści na dysku ani w logach, nie używa sieci i nie zmienia systemowego schowka.
+
+**Test na iPhonie.** Po uzyskaniu wyniku przełącz się do Notatek i wróć. Jeśli proces nadal działa, wynik powinien być widoczny. Następnie zamknij Lazy Clipboard, przesuwając kartę aplikacji w górę w przełączniku aplikacji. Uruchom ją ponownie. Powinien pojawić się ekran „Test trzech kopii” bez poprzedniego wyniku, nawet jeśli w schowku nadal jest `gamma`.
 
 ## Projekt i testy
 
