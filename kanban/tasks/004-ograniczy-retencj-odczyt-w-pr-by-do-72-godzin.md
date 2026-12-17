@@ -4,13 +4,15 @@ title: Ograniczyć retencję odczytów próby do 72 godzin
 status: done
 priority: medium
 created: 2026-12-17T14:09:30.716495632+01:00
-updated: 2026-12-17T14:15:03.450898586+01:00
+updated: 2026-12-17T14:21:51.783103018+01:00
 tags:
     - ios
     - privacy
     - prototype
 class: standard
 ---
+
+Zadanie 5 zmienia początek retencji. Poniżej znajduje się wcześniejsza wersja wymagań.
 
 Wynik testu może pozostać w RAM przez maksymalnie trzy doby. Retencja dotyczy tylko rozpoznanych oznaczeń próby, bez zbierania innych treści.
 

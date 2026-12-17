@@ -11,16 +11,19 @@ struct Trial {
         case idle, ready, measuring, finished, expired
     }
 
-    private struct Reading {
+    struct Reading {
+        let position: Int
         let marker: Marker
         let expiresAt: ContinuousClock.Instant
     }
 
-    private var entries: [Reading] = []
+    private(set) var entries: [Reading] = []
     private(set) var expiredCount = 0
     private(set) var phase: Phase = .idle
     private var captureDeadline = ContinuousClock.now
     private var lastRevision = 0
+    private var lastCheckedAt = ContinuousClock.now
+    private var pendingCopySince: ContinuousClock.Instant?
 
     var isRunning: Bool {
         phase == .ready || phase == .measuring
@@ -39,12 +42,6 @@ struct Trial {
         entries.map(\.marker)
     }
 
-    func positions(of marker: Marker) -> [Int] {
-        entries.enumerated().compactMap { index, entry in
-            entry.marker == marker ? expiredCount + index + 1 : nil
-        }
-    }
-
     var complete: Bool {
         expiredCount == 0 && readings == Marker.allCases
     }
@@ -53,6 +50,7 @@ struct Trial {
         self = Trial()
         captureDeadline = now + .seconds(120)
         lastRevision = revision
+        lastCheckedAt = now
         phase = .ready
     }
 
@@ -73,21 +71,36 @@ struct Trial {
     }
 
     mutating func sample(
-        revision: Int,
+        revision: () -> Int,
         now: () -> ContinuousClock.Instant = { .now },
         read: () -> [String]?
     ) {
-        expireIfNeeded(at: now())
-        guard phase == .measuring, revision != lastRevision else { return }
+        let checkedAt = now()
+        expireIfNeeded(at: checkedAt)
+        guard phase == .measuring else { return }
+        let currentRevision = revision()
+        if currentRevision != lastRevision {
+            // UIKit omits the write time, so use the earliest possible instant for this change.
+            pendingCopySince = lastCheckedAt
+            lastRevision = currentRevision
+        }
+        lastCheckedAt = checkedAt
+        guard let pendingCopySince else { return }
         let items = read()
-        let readAt = now()
-        expireIfNeeded(at: readAt)
-        guard phase == .measuring, let items, items.count == 1 else { return }
-        lastRevision = revision
+        let verifiedAt = now()
+        expireIfNeeded(at: verifiedAt)
+        guard phase == .measuring, revision() == currentRevision else { return }
+        lastCheckedAt = verifiedAt
+        guard let items, items.count == 1 else { return }
+        self.pendingCopySince = nil
         let text = items[0].trimmingCharacters(in: .whitespacesAndNewlines)
         let marker = text == Marker.link.rawValue + "/" ? Marker.link : Marker(rawValue: text)
         if let marker {
-            entries.append(Reading(marker: marker, expiresAt: readAt + .seconds(72 * 60 * 60)))
+            entries.append(Reading(
+                position: entries.count + 1,
+                marker: marker,
+                expiresAt: pendingCopySince + .seconds(72 * 60 * 60)
+            ))
         }
     }
 

@@ -46,15 +46,24 @@ private struct TrialView: View {
                             .foregroundStyle(theme.muted)
                             .lineSpacing(3)
                     }
-                    VStack(spacing: 0) {
-                        ForEach(Array(Trial.Marker.allCases.enumerated()), id: \.offset) { index, marker in
+                    if trial.phase != .finished || !trial.entries.isEmpty {
+                        VStack(spacing: 0) {
+                            if trial.phase == .finished {
+                                ForEach(trial.entries, id: \.position) { entry in
+                                    separator
+                                    markerRow(entry.position, entry.marker)
+                                }
+                            } else {
+                                ForEach(Array(Trial.Marker.allCases.enumerated()), id: \.offset) { index, marker in
+                                    separator
+                                    markerRow(index + 1, marker)
+                                }
+                            }
                             separator
-                            markerRow(index + 1, marker)
                         }
-                        separator
                     }
                     controls
-                    Label("Na próbę masz 2 minuty. Każdy odczyt pozostaje tylko w pamięci aplikacji przez maksymalnie 72 godziny. Nowa próba lub zakończenie aplikacji usuwa wynik wcześniej.", systemImage: "lock")
+                    Label("Na próbę masz 2 minuty. Kopie pozostają tylko w RAM do 72 godzin. iOS nie podaje czasu kopiowania, więc wpis może wygasnąć do 2 minut wcześniej. Nowa próba zeruje wynik.", systemImage: "lock")
                         .font(LazyTheme.caption)
                         .foregroundStyle(theme.muted)
                         .lineSpacing(2)
@@ -95,7 +104,7 @@ private struct TrialView: View {
     private func sampleClipboard() {
         guard trial.phase == .measuring else { return }
         let board = UIPasteboard.general
-        trial.sample(revision: board.changeCount) {
+        trial.sample(revision: { board.changeCount }) {
             guard board.numberOfItems == 1 else { return nil }
             if board.hasURLs, let urls = board.urls, !urls.isEmpty {
                 return urls.map(\.absoluteString)
@@ -118,15 +127,8 @@ private struct TrialView: View {
                 .font(LazyTheme.semibold)
             Spacer(minLength: 0)
             if trial.phase == .finished {
-                let positions = trial.positions(of: marker)
-                if !positions.isEmpty {
-                    let numbers = positions.map { String($0) }.joined(separator: ", ")
-                    Label(positions.count == 1 ? "Odczyt \(numbers)" : "Odczyty \(numbers)", systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(theme.accent)
-                } else {
-                    Text(trial.expiredCount > 0 ? "Brak danych" : "Brak odczytu")
-                        .foregroundStyle(theme.muted)
-                }
+                Label("Kopia \(number)", systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(theme.accent)
             } else {
                 Text("\(number)").foregroundStyle(theme.muted)
             }
@@ -157,9 +159,9 @@ private struct TrialView: View {
             )
         case .finished where trial.expiredCount > 0:
             if trial.readings.isEmpty {
-                return ("Wynik wygasł", "Od ostatniego odczytu minęły 72 godziny. Możesz powtórzyć próbę.")
+                return ("Wynik wygasł", "Wszystkie wpisy wygasły. Możesz powtórzyć próbę.")
             }
-            return ("Część wyniku wygasła", "Pozostały tylko odczyty z ostatnich 72 godzin. Numery wskazują ich pierwotną kolejność.")
+            return ("Część wyniku wygasła", "Widać tylko niewygasłe kopie. Numery zachowują pierwotną kolejność.")
         case .finished where trial.complete:
             return (
                 "Odczytano wszystkie trzy",
@@ -171,8 +173,7 @@ private struct TrialView: View {
                 "Sprawdź zgodę na wklejanie i treść kopiowanych wierszy."
             )
         case .finished:
-            let sequence = trial.readings.map(\.rawValue).joined(separator: " → ")
-            return ("Wynik próby", "Nie udało się potwierdzić trzech kolejnych kopii. Odczytano kolejno \(sequence).")
+            return ("Wynik próby", "Poniżej widać wszystkie rozpoznane kopie, także powtórzenia. Ich kolejność lub liczba różni się od wzorca.")
         }
     }
 
@@ -181,7 +182,8 @@ private struct TrialView: View {
             if trial.isRunning {
                 trial = Trial()
             } else {
-                trial.start(revision: UIPasteboard.general.changeCount)
+                let start = ContinuousClock.now
+                trial.start(revision: UIPasteboard.general.changeCount, at: start)
             }
         } label: {
             Text(trial.isRunning ? "Anuluj próbę" : (trial.phase == .idle ? "Rozpocznij próbę" : "Powtórz próbę"))

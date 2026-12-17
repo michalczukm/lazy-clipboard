@@ -12,6 +12,12 @@ Schowek może zawierać wiele elementów naraz. [`UIPasteboard.items`](https://d
 - **Klawiatura i udostępnianie.** [Własna klawiatura](https://developer.apple.com/documentation/uikit/creating-a-custom-keyboard) działa przy wprowadzaniu tekstu. [Aplikacja może ją całkowicie wyłączyć](https://developer.apple.com/documentation/uikit/configuring-a-custom-keyboard-interface). [Rozszerzenie udostępniania](https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/Share.html) wymaga wyboru przez użytkownika.
 - **Zgoda na wklejanie.** Od iOS 16 [programowy odczyt danych z innej aplikacji może wymagać zgody](https://developer.apple.com/videos/play/wwdc2022/10096/). Zgoda dotyczy dostępu do zawartości. Nie dodaje [trybu działania w tle](https://developer.apple.com/documentation/xcode/configuring-background-execution-modes).
 
+## Czas kopiowania
+
+Publiczne API [`UIPasteboard`](https://developer.apple.com/documentation/uikit/uipasteboard) nie podaje czasu zapisu przez inną aplikację. [`ChangedMessage`](https://developer.apple.com/documentation/uikit/uipasteboard/changedmessage) opisuje typy dodane i usunięte. [`expirationDate`](https://developer.apple.com/documentation/uikit/uipasteboard/optionskey/expirationdate) pozwala ustawić termin ważności przy własnym zapisie.
+
+Prototyp porównuje kolejne wartości [`changeCount`](https://developer.apple.com/documentation/uikit/uipasteboard/changecount). Dla nowej wersji liczy 72 godziny od ostatniego sprawdzenia poprzedniej wersji. To ostrożne przybliżenie początku retencji. Ponowienie odczytu po braku dostępu zachowuje ten sam termin. Jeśli licznik zmieni się w trakcie odczytu, aplikacja odrzuca niejednoznaczny wynik. Skok licznika sam w sobie nie dowodzi, ile razy użytkownik skopiował ten sam tekst.
+
 ## Dane tylko na iPhonie
 
 [Uniwersalny schowek](https://support.apple.com/en-gb/guide/iphone/iph220ea8dca/ios) może przenosić kopie między urządzeniami. Aplikacja może ustawić [`localOnly`](https://developer.apple.com/documentation/uikit/uipasteboard/optionskey/localonly) przy [własnym zapisie](https://developer.apple.com/documentation/uikit/uipasteboard). Nie kontroluje w ten sposób kopii z Safari.

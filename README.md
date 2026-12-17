@@ -31,11 +31,15 @@ gamma
 2. Pozostań w Notatkach przez około 30 sekund, żeby dać systemowi czas na zawieszenie aplikacji. Skopiuj po kolei każdy wiersz osobno. Pozostań w Notatkach do końca trzeciego kopiowania.
 3. Wróć do Lazy Clipboard przed upływem dwóch minut. Jeśli system zapyta o wklejanie z Notatek, zezwól. Odczyt następuje automatycznie.
 
-Pełny wynik wymaga trzech osobnych odczytów w kolejności kopiowania. Jeśli widać jedynie `gamma`, aplikacja uzyskała tylko końcową wartość. Liczba zmian nie pozwala odzyskać wcześniejszych kopii. Brak odczytu może też oznaczać brak dostępu. Pojedynczy sukces nie dowodzi niezawodności. Jeśli po powrocie widać ekran startowy, proces mógł zostać zakończony i próbę trzeba powtórzyć.
+Wynik pokazuje osobny wiersz dla każdej rozpoznanej kopii, w kolejności kopiowania. Jeśli widać jedynie `gamma`, aplikacja uzyskała tylko końcową wartość. Liczba zmian nie pozwala odzyskać wcześniejszych kopii. Brak odczytu może też oznaczać brak dostępu. Pojedynczy sukces nie dowodzi niezawodności. Jeśli po powrocie widać ekran startowy, proces mógł zostać zakończony i próbę trzeba powtórzyć.
+
+**Duplikaty są dozwolone.** W osobnej próbie skopiuj dwukrotnie tę samą wartość testową. Gdy iOS udostępni obie zmiany osobno, zobaczysz dwa wpisy. Powtórne powiadomienie o tej samej zmianie nie tworzy wpisu. Komunikat „Odczytano wszystkie trzy” dotyczy wyłącznie powyższej sekwencji wzorcowej.
 
 ## Historia tylko w pamięci
 
-Na wykonanie próby masz **2 minuty**. Każde rozpoznane oznaczenie testowe wygasa osobno po **72 godzinach od odczytu**. Kolejny odczyt nie przedłuża życia poprzednich. Do limitu wlicza się czas uśpienia telefonu. Zmiana daty lub strefy czasowej nie wpływa na termin.
+Każda kopia ma własny limit **72 godzin od zapisu do schowka**. Ponowne skopiowanie tego samego tekstu lub linku nie przesuwa terminu poprzedniej kopii.
+
+[iOS nie udostępnia dokładnej chwili zapisu w Notatkach](docs/ios.md#czas-kopiowania). Próba przyjmuje najwcześniejszą możliwą chwilę zmiany, czyli ostatnie sprawdzenie poprzedniej wersji schowka. Jeśli poprzednią wersję widzieliśmy o 10:00, a nową o 10:01, termin wypada trzy doby później o 10:00. W dwuminutowej próbie wpis może zniknąć do dwóch minut wcześniej. Oczekiwanie na zgodę na wklejenie nie przedłuża terminu. Do limitu wlicza się czas uśpienia telefonu.
 
 Wynik istnieje wyłącznie w RAM procesu Lazy Clipboard. Nowa próba zeruje go od razu. Samo przejście do innej aplikacji nie kończy sesji. Jeśli iOS zawiesi proces, aplikacja usunie przeterminowane odczyty po wznowieniu, zanim pokaże wynik. Jeśli iOS zakończy proces, wymusisz zamknięcie aplikacji albo wyłączysz telefon, kolejna sesja zacznie się bez wyniku. Limit nie zmienia zawartości schowka systemowego iOS.
 
@@ -45,7 +49,7 @@ W trakcie próby prototyp sprawdza schowek po otrzymaniu powiadomienia o zmianie
 
 ## Projekt i testy
 
-Wybierz symulator iPhone’a i uruchom **⌘U** w Xcode. Testy sprawdzają rozpoznawanie i kolejność odczytów, limit dwóch minut, wygasanie odczytów po 72 godzinach oraz ignorowanie zmian poza próbą. Zachowanie iOS w tle wymaga próby na telefonie.
+Wybierz symulator iPhone’a i uruchom **⌘U** w Xcode. Testy sprawdzają rozpoznawanie i kolejność odczytów, limit dwóch minut, niezależne wygasanie kopii i duplikatów oraz ignorowanie zmian poza próbą. Zachowanie iOS w tle wymaga próby na telefonie.
 
 Kolory, odstępy i fonty Atkinson Hyperlegible Next pochodzą z [lazy-theme](https://github.com/michalczukm/lazy-theme/tree/b7dff08a598a5244aa603dbff16601b1a9f530c0). [Licencja motywu](LazyClipboard/LazyTheme-LICENSE.txt) i [licencja fontów](LazyClipboard/Fonts/OFL.txt) są dołączone do aplikacji.
 
@@ -60,5 +64,5 @@ W katalogu projektu uruchom `kanban-md tui` albo użyj poleceń poniżej.
 ```sh
 kanban-md list --compact
 kanban-md list --blocked
-kanban-md show 3 --json
+kanban-md show 5 --json
 ```
