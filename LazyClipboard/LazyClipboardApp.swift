@@ -37,26 +37,28 @@ private struct TrialView: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(dark ? "Włącz jasny motyw" : "Włącz ciemny motyw")
                 }
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(message.title)
-                        .font(LazyTheme.heading)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(message.instructions)
-                        .foregroundStyle(theme.muted)
-                        .lineSpacing(3)
-                }
-                VStack(spacing: 0) {
-                    ForEach(Array(Trial.Marker.allCases.enumerated()), id: \.offset) { index, marker in
-                        separator
-                        markerRow(index + 1, marker)
+                if scenePhase == .active {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(message.title)
+                            .font(LazyTheme.heading)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(message.instructions)
+                            .foregroundStyle(theme.muted)
+                            .lineSpacing(3)
                     }
-                    separator
+                    VStack(spacing: 0) {
+                        ForEach(Array(Trial.Marker.allCases.enumerated()), id: \.offset) { index, marker in
+                            separator
+                            markerRow(index + 1, marker)
+                        }
+                        separator
+                    }
+                    controls
+                    Label("Próba trwa do 2 minut. Wynik pozostaje tylko w pamięci aplikacji. Nie zapisujemy treści schowka na dysku.", systemImage: "lock")
+                        .font(LazyTheme.caption)
+                        .foregroundStyle(theme.muted)
+                        .lineSpacing(2)
                 }
-                controls
-                Label("Próba trwa do 2 minut. Zapamiętujemy tylko odczytane wartości testowe. Wynik pozostaje na telefonie do następnej próby lub zamknięcia aplikacji.", systemImage: "lock")
-                    .font(LazyTheme.caption)
-                    .foregroundStyle(theme.muted)
-                    .lineSpacing(2)
             }
             .padding(.horizontal, 24)
             .padding(.vertical, 16)
