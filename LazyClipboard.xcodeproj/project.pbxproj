@@ -1,0 +1,476 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1A3034CE0C8791BCC7DE69FF /* LazyTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40BECD7378D123590F7C796 /* LazyTheme.swift */; };
+		1A95C9F4AA7A70E562782863 /* atkinson-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 983DA9B2054075E2E19FD387 /* atkinson-700.ttf */; };
+		3EC5F49B82FC67B450B983DE /* Trial.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6E97C3988DF71F94A382A8 /* Trial.swift */; };
+		438A75F14B3C4BF8664292B1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F6FE2CFA90137EDE5ED9EB62 /* Assets.xcassets */; };
+		52442320F8431C400821DD9A /* atkinson-600.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7CCBD104AF9C0D5C242A015C /* atkinson-600.ttf */; };
+		6834BCEF13F2C68F8433B375 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4D15D477C84717E2D8E4C078 /* Foundation.framework */; };
+		71D3805A0140F615F14406CA /* Trial.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6E97C3988DF71F94A382A8 /* Trial.swift */; };
+		98F83B9F86BD5BA595ED5F4B /* TrialTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BDC009C56D6E946CEC83434 /* TrialTests.swift */; };
+		B387721B13B808B8C536FE8A /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9EDF0C0ED085FF7202F522D7 /* OFL.txt */; };
+		DB4A110C623166C069A1281A /* atkinson-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 83502397C1B9D28EF1730C5A /* atkinson-400.ttf */; };
+		E016927581C8F93E4A65B867 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4D15D477C84717E2D8E4C078 /* Foundation.framework */; };
+		F46FF09FB06305165472144F /* LazyClipboardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7138A6BDD92F6FBCE6EBC0B4 /* LazyClipboardApp.swift */; };
+		F817E528E7F151FFEEDD4D71 /* LazyTheme-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A7568B2B7BEB8EF8F8BF5E6B /* LazyTheme-LICENSE.txt */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		4D15D477C84717E2D8E4C078 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		7138A6BDD92F6FBCE6EBC0B4 /* LazyClipboardApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LazyClipboardApp.swift; sourceTree = "<group>"; };
+		7BDC009C56D6E946CEC83434 /* TrialTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TrialTests.swift; sourceTree = "<group>"; };
+		7CCBD104AF9C0D5C242A015C /* atkinson-600.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = "atkinson-600.ttf"; sourceTree = "<group>"; };
+		83502397C1B9D28EF1730C5A /* atkinson-400.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = "atkinson-400.ttf"; sourceTree = "<group>"; };
+		983DA9B2054075E2E19FD387 /* atkinson-700.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = "atkinson-700.ttf"; sourceTree = "<group>"; };
+		9EDF0C0ED085FF7202F522D7 /* OFL.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = OFL.txt; sourceTree = "<group>"; };
+		A7568B2B7BEB8EF8F8BF5E6B /* LazyTheme-LICENSE.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = "LazyTheme-LICENSE.txt"; sourceTree = "<group>"; };
+		B7E1E6970B55FAAB309C1CD1 /* TrialTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrialTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB6E97C3988DF71F94A382A8 /* Trial.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Trial.swift; sourceTree = "<group>"; };
+		C40BECD7378D123590F7C796 /* LazyTheme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LazyTheme.swift; sourceTree = "<group>"; };
+		D7E7960B37583146A5F9BDAE /* LazyClipboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LazyClipboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EC3970C91174DF43962F5407 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F6FE2CFA90137EDE5ED9EB62 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A661D89ACF66045CC7F8B49A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6834BCEF13F2C68F8433B375 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF9194DDFD86DC6C7C37E40C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E016927581C8F93E4A65B867 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2859975556E01FCE277BA215 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CDB0098F384461389594755B /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5E1DB37FBDDF2D1386EF29EA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D7E7960B37583146A5F9BDAE /* LazyClipboard.app */,
+				B7E1E6970B55FAAB309C1CD1 /* TrialTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6DB7DDB8276A49D22FD3B76E /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				7BDC009C56D6E946CEC83434 /* TrialTests.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		96C7BA4BBB7EA9A5E53B2D87 = {
+			isa = PBXGroup;
+			children = (
+				5E1DB37FBDDF2D1386EF29EA /* Products */,
+				2859975556E01FCE277BA215 /* Frameworks */,
+				BDD357618A3A3BDFF1A73BF0 /* LazyClipboard */,
+				6DB7DDB8276A49D22FD3B76E /* Tests */,
+			);
+			sourceTree = "<group>";
+		};
+		A36410457730F6846CC31082 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				83502397C1B9D28EF1730C5A /* atkinson-400.ttf */,
+				7CCBD104AF9C0D5C242A015C /* atkinson-600.ttf */,
+				983DA9B2054075E2E19FD387 /* atkinson-700.ttf */,
+				9EDF0C0ED085FF7202F522D7 /* OFL.txt */,
+			);
+			name = Fonts;
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		BDD357618A3A3BDFF1A73BF0 /* LazyClipboard */ = {
+			isa = PBXGroup;
+			children = (
+				7138A6BDD92F6FBCE6EBC0B4 /* LazyClipboardApp.swift */,
+				C40BECD7378D123590F7C796 /* LazyTheme.swift */,
+				BB6E97C3988DF71F94A382A8 /* Trial.swift */,
+				EC3970C91174DF43962F5407 /* Info.plist */,
+				A36410457730F6846CC31082 /* Fonts */,
+				F6FE2CFA90137EDE5ED9EB62 /* Assets.xcassets */,
+				A7568B2B7BEB8EF8F8BF5E6B /* LazyTheme-LICENSE.txt */,
+			);
+			name = LazyClipboard;
+			path = LazyClipboard;
+			sourceTree = "<group>";
+		};
+		CDB0098F384461389594755B /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				4D15D477C84717E2D8E4C078 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6893D76C9D6FFB0B85E6F339 /* TrialTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CD14EA70A4C228AB9B58FB4C /* Build configuration list for PBXNativeTarget "TrialTests" */;
+			buildPhases = (
+				A7CDF50EB4D432F8761B83FA /* Sources */,
+				EF9194DDFD86DC6C7C37E40C /* Frameworks */,
+				5B82AF16FA38CA93088FA5DC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TrialTests;
+			productName = TrialTests;
+			productReference = B7E1E6970B55FAAB309C1CD1 /* TrialTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B41480F4679BAB4D7109757B /* LazyClipboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DF6EB5BAFC6AA041C9F700FD /* Build configuration list for PBXNativeTarget "LazyClipboard" */;
+			buildPhases = (
+				7208DB8D0A4573AB5BF4C62E /* Sources */,
+				A661D89ACF66045CC7F8B49A /* Frameworks */,
+				7344369155DEABE7C5AA73C6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LazyClipboard;
+			productName = LazyClipboard;
+			productReference = D7E7960B37583146A5F9BDAE /* LazyClipboard.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6D3172C0FDA3A3DE3A6EBF9C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 1A68E203EBE5A24E0F165C78 /* Build configuration list for PBXProject "LazyClipboard" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 96C7BA4BBB7EA9A5E53B2D87;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5E1DB37FBDDF2D1386EF29EA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B41480F4679BAB4D7109757B /* LazyClipboard */,
+				6893D76C9D6FFB0B85E6F339 /* TrialTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5B82AF16FA38CA93088FA5DC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7344369155DEABE7C5AA73C6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB4A110C623166C069A1281A /* atkinson-400.ttf in Resources */,
+				52442320F8431C400821DD9A /* atkinson-600.ttf in Resources */,
+				1A95C9F4AA7A70E562782863 /* atkinson-700.ttf in Resources */,
+				B387721B13B808B8C536FE8A /* OFL.txt in Resources */,
+				438A75F14B3C4BF8664292B1 /* Assets.xcassets in Resources */,
+				F817E528E7F151FFEEDD4D71 /* LazyTheme-LICENSE.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7208DB8D0A4573AB5BF4C62E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F46FF09FB06305165472144F /* LazyClipboardApp.swift in Sources */,
+				1A3034CE0C8791BCC7DE69FF /* LazyTheme.swift in Sources */,
+				71D3805A0140F615F14406CA /* Trial.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A7CDF50EB4D432F8761B83FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3EC5F49B82FC67B450B983DE /* Trial.swift in Sources */,
+				98F83B9F86BD5BA595ED5F4B /* TrialTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3038DC176D0FC5FBFBC53071 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LazyClipboard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Lazy Clipboard";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.michalczukm.LazyClipboard;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3A6E1320ADE6322CA674D006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		407C2CDEF1C9D1CC56BB9E3A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LazyClipboard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Lazy Clipboard";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.michalczukm.LazyClipboard;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4A973A8EE95B2FCE2CCF0C85 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		69F245ACBB4CA64C0BBC43D5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.michalczukm.TrialTests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D6D3769B2B73D07AF88CD664 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.michalczukm.TrialTests;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A68E203EBE5A24E0F165C78 /* Build configuration list for PBXProject "LazyClipboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A973A8EE95B2FCE2CCF0C85 /* Debug */,
+				3A6E1320ADE6322CA674D006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CD14EA70A4C228AB9B58FB4C /* Build configuration list for PBXNativeTarget "TrialTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6D3769B2B73D07AF88CD664 /* Release */,
+				69F245ACBB4CA64C0BBC43D5 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DF6EB5BAFC6AA041C9F700FD /* Build configuration list for PBXNativeTarget "LazyClipboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3038DC176D0FC5FBFBC53071 /* Release */,
+				407C2CDEF1C9D1CC56BB9E3A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6D3172C0FDA3A3DE3A6EBF9C /* Project object */;
+}

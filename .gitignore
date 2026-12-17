@@ -1,2 +1,6 @@
 /kanban/.lock
 /kanban/activity.jsonl
+/DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
