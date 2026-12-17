@@ -35,9 +35,9 @@ Pełny wynik wymaga trzech osobnych odczytów w kolejności kopiowania. Jeśli w
 
 ## Historia tylko w pamięci
 
-Lazy Clipboard ma przechowywać historię wyłącznie w RAM. Po przełączeniu do innej aplikacji historia pozostaje dostępna, dopóki proces działa. Jeśli zamkniesz aplikację lub iOS zakończy jej proces, kolejna sesja zacznie się z pustą historią. Zawartością systemowego schowka nadal zarządza iOS.
+Jedynym miejscem na odczytane treści i historię jest pamięć RAM procesu Lazy Clipboard. Po przełączeniu do innej aplikacji historia pozostaje dostępna, dopóki proces działa. Jeśli zamkniesz aplikację lub iOS zakończy jej proces, kolejna sesja zacznie się z pustą historią. Zawartością systemowego schowka nadal zarządza iOS.
 
-W trakcie próby prototyp sprawdza schowek po otrzymaniu powiadomienia o zmianie i przy powrocie do aplikacji. Porównuje odczyty z trzema znanymi wartościami. W pamięci pozostają wyłącznie ich oznaczenia oraz stan próby. Nowa próba zeruje wynik. Aplikacja nigdy nie zapisuje zawartości schowka na dysku, również w logach, pamięci podręcznej czy plikach tymczasowych. Nie używa sieci i nie zmienia systemowego schowka. Gdy aplikacja traci aktywność, ukrywa treść próby przed [utworzeniem podglądu przez iOS](https://developer.apple.com/documentation/uikit/preparing-your-ui-to-run-in-the-background).
+W trakcie próby prototyp sprawdza schowek po otrzymaniu powiadomienia o zmianie i przy powrocie do aplikacji. Porównuje odczyty z trzema znanymi wartościami. W pamięci pozostają wyłącznie ich oznaczenia oraz stan próby. Nowa próba zeruje wynik. Aplikacja nie przekazuje treści do żadnego innego miejsca, nawet tymczasowo lub po zaszyfrowaniu. Nie używa sieci i nie zmienia systemowego schowka. Gdy aplikacja traci aktywność, ukrywa treść próby przed [utworzeniem podglądu przez iOS](https://developer.apple.com/documentation/uikit/preparing-your-ui-to-run-in-the-background).
 
 **Test na iPhonie.** Po uzyskaniu wyniku otwórz przełącznik aplikacji. Sprawdź, czy podgląd Lazy Clipboard ukrywa wiersze testowe i wynik. Przełącz się do Notatek i wróć. Jeśli proces nadal działa, wynik powinien być widoczny. Następnie zamknij Lazy Clipboard, przesuwając kartę aplikacji w górę w przełączniku aplikacji. Uruchom ją ponownie. Powinien pojawić się ekran „Test trzech kopii” bez poprzedniego wyniku, nawet jeśli w schowku nadal jest `gamma`.
 

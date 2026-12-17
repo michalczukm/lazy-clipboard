@@ -54,7 +54,7 @@ private struct TrialView: View {
                         separator
                     }
                     controls
-                    Label("Próba trwa do 2 minut. Wynik pozostaje tylko w pamięci aplikacji. Nie zapisujemy treści schowka na dysku.", systemImage: "lock")
+                    Label("Próba trwa do 2 minut. Dane z próby pozostają wyłącznie w pamięci aplikacji. Zamknięcie aplikacji usuwa wynik.", systemImage: "lock")
                         .font(LazyTheme.caption)
                         .foregroundStyle(theme.muted)
                         .lineSpacing(2)
