@@ -1,65 +1,73 @@
 # Lazy Clipboard
 
-Eksperyment w SwiftUI dla iPhone’a z iOS 17 lub nowszym. Pokazuje, które z trzech kopii wykonanych w Notatkach aplikacja zdołała odczytać. Celem projektu pozostaje pełna historia tekstów i linków z bieżącej sesji, podobna do historii schowka w Raycast na macOS.
+Lazy Clipboard is a SwiftUI experiment for iPhones running iOS 17 or later. Copy three lines in Notes, then return to the app to see which ones it could read. The long-term goal is a complete history of text and links copied during the current session, similar to Raycast’s clipboard history on macOS.
 
-**Ograniczenie iOS.** System może zawiesić aplikację w tle. Po wznowieniu nie udostępnia jej nadpisanych treści. [Analiza dokumentacji Apple](docs/ios.md) opisuje również działanie Skrótów i klawiatur.
+**iOS can suspend the app in the background.** When the app resumes, iOS gives it no way to recover overwritten clipboard contents. The [iOS research notes](docs/ios.md) explain this limit and cover Shortcuts and custom keyboards.
 
-## Instalacja na własnym iPhonie
+## Install on your iPhone
 
-Wystarczy Mac z [Xcode zgodnym z wersją iOS na telefonie](https://developer.apple.com/support/xcode/) oraz zwykłe konto Apple. Projekt zawiera wszystkie zasoby i nie pobiera zależności.
+You’ll need a Mac with [a version of Xcode that supports your iPhone’s iOS version](https://developer.apple.com/support/xcode/) and a regular Apple Account. The project includes all its assets and has no external dependencies.
 
-1. Na Macu rozpakuj cały ZIP. Otwórz `LazyClipboard.xcodeproj` w Xcode. Pliki źródłowe muszą pozostać obok projektu.
-2. W **Xcode → Settings → Apple Accounts** dodaj konto Apple. W starszych wersjach Xcode karta nazywa się **Accounts**.
-3. Podłącz odblokowanego iPhone’a do Maca przewodem i potwierdź zaufanie. Po rozpoczęciu parowania na telefonie otwórz **Ustawienia → Prywatność i ochrona → Tryb dewelopera**. Włącz go, uruchom telefon ponownie i potwierdź. [Apple opisuje skutki włączenia tego trybu](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device).
-4. W lewym panelu Xcode wybierz niebieską ikonę projektu, a następnie **Targets → LazyClipboard → Signing & Capabilities**. Pozostaw włączone **Automatically manage signing**. W polu **Team** wybierz swoje konto z dopiskiem **Personal Team**. Jeśli identyfikator jest zajęty, zmień **Bundle Identifier** na unikalny, np. `pl.twojlogin.LazyClipboard`.
-5. Na górnym pasku wybierz schemat **LazyClipboard** oraz swojego iPhone’a. Wciśnij **⌘R**. Jeśli iOS poprosi o zaufanie deweloperowi, potwierdź własne konto w **Ustawienia → Ogólne → VPN i urządzenia zarządzane**.
-6. Po instalacji zatrzymaj uruchomienie w Xcode przyciskiem **■**, jeśli jest aktywny. Odłącz telefon i otwórz aplikację z ekranu początkowego. Schemat projektu ma wyłączony debugger, ponieważ [debugger Xcode zapobiega zawieszaniu aplikacji](https://developer.apple.com/documentation/xcode/testing-a-release-build).
+1. Extract the entire ZIP on your Mac. Open `LazyClipboard.xcodeproj` in Xcode. Keep the source files alongside the project.
+2. Add your Apple Account under **Xcode → Settings → Apple Accounts**. Older versions of Xcode call this tab **Accounts**.
+3. Connect your unlocked iPhone to your Mac with a cable and trust the computer when prompted. Once pairing starts, go to **Settings → Privacy & Security → Developer Mode** on the phone. Turn it on, restart the phone, and confirm. [Apple explains what Developer Mode changes](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device).
+4. Select the blue project icon in Xcode’s sidebar, then **Targets → LazyClipboard → Signing & Capabilities**. Leave **Automatically manage signing** enabled. Under **Team**, select your account marked **Personal Team**. If the bundle ID is taken, change **Bundle Identifier** to a unique value such as `com.yourname.LazyClipboard`.
+5. In the toolbar, select the **LazyClipboard** scheme and your iPhone. Press **⌘R**. If iOS asks you to trust the developer, confirm your own account under **Settings → General → VPN & Device Management**.
+6. After installation, click **Stop (■)** in Xcode if it’s active. Disconnect your phone and open the app from the Home Screen. The scheme disables the debugger because [Xcode’s debugger prevents app suspension](https://developer.apple.com/documentation/xcode/testing-a-release-build).
 
-Przy bezpłatnym [Personal Team](https://developer.apple.com/support/compare-memberships/) profil wygasa po 7 dniach od wystawienia. Aby odnowić instalację, ponownie uruchom projekt przez Xcode. Nie trzeba publikować aplikacji w App Store.
+With a free [Personal Team](https://developer.apple.com/support/compare-memberships/), the provisioning profile expires 7 days after issue. Run the project from Xcode again to renew it. You don’t need to publish the app on the App Store.
 
-## Jak rozpoznać pełną historię
+## Test three copies
 
-Przygotuj w Notatkach trzy osobne wiersze.
+In Notes, put each of these values on its own line.
 
 ```text
-alfa
+alpha
 https://example.org
 gamma
 ```
 
-1. W Lazy Clipboard wybierz **Rozpocznij próbę**. Przełącz się do Notatek.
-2. Pozostań w Notatkach przez około 30 sekund, żeby dać systemowi czas na zawieszenie aplikacji. Skopiuj po kolei każdy wiersz osobno. Pozostań w Notatkach do końca trzeciego kopiowania.
-3. Wróć do Lazy Clipboard przed upływem dwóch minut. Jeśli system zapyta o wklejanie z Notatek, zezwól. Odczyt następuje automatycznie.
+1. In Lazy Clipboard, tap **Start trial**. Switch to Notes.
+2. Wait about 30 seconds in Notes to give iOS time to suspend Lazy Clipboard. Copy the lines one at a time, in order. Stay in Notes until you’ve copied the third line.
+3. Return to Lazy Clipboard within 2 minutes of starting the trial. If iOS asks, allow pasting from Notes. The app reads the clipboard automatically.
 
-Wynik pokazuje osobny wiersz dla każdej rozpoznanej kopii, w kolejności kopiowania. Jeśli widać jedynie `gamma`, aplikacja uzyskała tylko końcową wartość. Liczba zmian nie pozwala odzyskać wcześniejszych kopii. Brak odczytu może też oznaczać brak dostępu. Pojedynczy sukces nie dowodzi niezawodności. Jeśli po powrocie widać ekran startowy, proces mógł zostać zakończony i próbę trzeba powtórzyć.
+Each recognized copy gets its own row in the order the app read it. **All three copies matched** means the app read exactly the three values above in order. One successful trial doesn’t guarantee that the app will catch every copy.
 
-**Duplikaty są dozwolone.** W osobnej próbie skopiuj dwukrotnie tę samą wartość testową. Gdy iOS udostępni obie zmiany osobno, zobaczysz dwa wpisy. Powtórne powiadomienie o tej samej zmianie nie tworzy wpisu. Komunikat „Odczytano wszystkie trzy” dotyczy wyłącznie powyższej sekwencji wzorcowej.
+- If you see only `gamma`, the app read only the final value. The clipboard change count can’t recover earlier copies.
+- If you see **No copies recognized**, check paste permission and the lines you copied.
+- If you see the start screen again, iOS may have ended the app process. Start a new trial.
 
-## Historia tylko w pamięci
+**To test duplicates**, tap **Repeat trial** and copy the same test value twice in Notes. If iOS exposes both changes separately, you’ll see two rows. Repeated notifications for a single change don’t add rows.
 
-Każda kopia ma własny limit **72 godzin od zapisu do schowka**. Ponowne skopiowanie tego samego tekstu lub linku nie przesuwa terminu poprzedniej kopii.
+## In-memory history
 
-[iOS nie udostępnia dokładnej chwili zapisu w Notatkach](docs/ios.md#czas-kopiowania). Próba przyjmuje najwcześniejszą możliwą chwilę zmiany, czyli ostatnie sprawdzenie poprzedniej wersji schowka. Jeśli poprzednią wersję widzieliśmy o 10:00, a nową o 10:01, termin wypada trzy doby później o 10:00. W dwuminutowej próbie wpis może zniknąć do dwóch minut wcześniej. Oczekiwanie na zgodę na wklejenie nie przedłuża terminu. Do limitu wlicza się czas uśpienia telefonu.
+Each copy expires **within 72 hours of reaching the clipboard**. Copying the same text or link again gives the new copy its own deadline. The original deadline stays the same.
 
-Wynik istnieje wyłącznie w RAM procesu Lazy Clipboard. Nowa próba zeruje go od razu. Samo przejście do innej aplikacji nie kończy sesji. Jeśli iOS zawiesi proces, aplikacja usunie przeterminowane odczyty po wznowieniu, zanim pokaże wynik. Jeśli iOS zakończy proces, wymusisz zamknięcie aplikacji albo wyłączysz telefon, kolejna sesja zacznie się bez wyniku. Limit nie zmienia zawartości schowka systemowego iOS.
+[iOS doesn’t report the exact time Notes wrote to the clipboard](docs/ios.md#copy-time). The app uses the earliest possible time of the change, when it last saw the previous clipboard version. For example, if it saw the previous version at 10:00 and the new one at 10:01, the entry expires at 10:00 three days later. During a 2-minute trial, entries can expire up to 2 minutes early. Waiting for paste permission doesn’t extend the deadline. Time spent asleep counts toward the limit.
 
-W trakcie próby prototyp sprawdza schowek po otrzymaniu powiadomienia o zmianie i przy powrocie do aplikacji. Porównuje odczyty z trzema znanymi wartościami. W pamięci pozostają wyłącznie ich oznaczenia oraz stan próby. Aplikacja nie przekazuje treści do żadnego innego miejsca, nawet tymczasowo lub po zaszyfrowaniu. Nie używa sieci i nie zmienia systemowego schowka. Gdy aplikacja traci aktywność, ukrywa treść próby przed [utworzeniem podglądu przez iOS](https://developer.apple.com/documentation/uikit/preparing-your-ui-to-run-in-the-background).
+Results stay exclusively in the Lazy Clipboard process’s RAM. Starting a new trial clears them immediately. Switching apps keeps the session open. If iOS suspends the process, the app removes expired entries on resume before showing the results. If iOS ends the process, you force-quit the app, or you turn off the phone, the next session starts empty. Expiration leaves the iOS clipboard untouched.
 
-**Test na iPhonie.** Po uzyskaniu wyniku otwórz przełącznik aplikacji. Sprawdź, czy podgląd Lazy Clipboard ukrywa wiersze testowe i wynik. Przełącz się do Notatek i wróć. Jeśli proces nadal działa, wynik powinien pokazać tylko niewygasłe odczyty. Następnie zamknij Lazy Clipboard, przesuwając kartę aplikacji w górę w przełączniku aplikacji. Uruchom ją ponownie. Powinien pojawić się ekran „Test trzech kopii” bez poprzedniego wyniku, nawet jeśli w schowku nadal jest `gamma`.
+During a trial, the app checks the clipboard when it receives a change notification and when you return to the app. It compares each reading with the three test values and keeps only the matching markers and trial state in memory. It never stores clipboard contents elsewhere or sends them outside the process, even temporarily or in encrypted form. The app never uses the network or changes the system clipboard. When the app becomes inactive, it hides the trial before [iOS takes an app switcher snapshot](https://developer.apple.com/documentation/uikit/preparing-your-ui-to-run-in-the-background).
 
-## Projekt i testy
+### Check privacy and session behavior on your iPhone
 
-Wybierz symulator iPhone’a i uruchom **⌘U** w Xcode. Testy sprawdzają rozpoznawanie i kolejność odczytów, limit dwóch minut, niezależne wygasanie kopii i duplikatów oraz ignorowanie zmian poza próbą. Zachowanie iOS w tle wymaga próby na telefonie.
+1. After a trial, open the app switcher. Check that the Lazy Clipboard preview hides the test lines and results.
+2. Switch to Notes and back. If the process is still running, you should see only unexpired entries.
+3. Swipe up on the Lazy Clipboard card in the app switcher to quit the app. Reopen it. You should see **Test three copies** with no previous results, even if `gamma` is still on the clipboard.
 
-Kolory, odstępy i fonty Atkinson Hyperlegible Next pochodzą z [lazy-theme](https://github.com/michalczukm/lazy-theme/tree/b7dff08a598a5244aa603dbff16601b1a9f530c0). [Licencja motywu](LazyClipboard/LazyTheme-LICENSE.txt) i [licencja fontów](LazyClipboard/Fonts/OFL.txt) są dołączone do aplikacji.
+## Project and tests
 
-[Definicje kopii, schowka i historii](GLOSSARY.md)
+Select an iPhone simulator in Xcode and press **⌘U**. The tests cover recognition and ordering, the 2-minute trial window, independent expiration of copies and duplicates, and changes outside a trial. Testing iOS background behavior requires a physical iPhone.
 
-## Lokalna tablica zadań
+The colors, spacing, and Atkinson Hyperlegible Next fonts come from [lazy-theme](https://github.com/michalczukm/lazy-theme/tree/b7dff08a598a5244aa603dbff16601b1a9f530c0). The app includes the [theme license](LazyClipboard/LazyTheme-LICENSE.txt) and [font license](LazyClipboard/Fonts/OFL.txt).
 
-[Karty Markdown](kanban/tasks/) i [konfigurację tablicy](kanban/config.yml) przechowujemy w lokalnym repozytorium. Do obsługi tablicy służy [kanban-md](https://github.com/antopolskiy/kanban-md) 0.40.0.
+See the [glossary](GLOSSARY.md) for definitions of copy, clipboard, session, and history.
 
-W katalogu projektu uruchom `kanban-md tui` albo użyj poleceń poniżej.
+## Local task board
+
+The repository includes the [Markdown cards](kanban/tasks/) and [board configuration](kanban/config.yml) for [kanban-md](https://github.com/antopolskiy/kanban-md) 0.40.0.
+
+From the project directory, run `kanban-md tui` or use the following commands.
 
 ```sh
 kanban-md list --compact

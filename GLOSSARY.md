@@ -1,29 +1,29 @@
 # Lazy Clipboard
 
-Lokalna historia tekstów i linków kopiowanych na iPhonie.
+Lazy Clipboard aims to keep a local history of text and links copied on an iPhone.
 
-## Pojęcia
+## Terms
 
-**Kopia**
+**Copy**
 
-Tekst lub link przekazany do **schowka** w jednej operacji kopiowania. Dwukrotne skopiowanie tego samego tekstu oznacza dwie kopie.
+The text or link placed on the **clipboard** in one copy operation. Copying the same text twice produces two copies.
 
-**Schowek**
+**Clipboard**
 
-Bieżąca zawartość dostępna do wklejenia. Jedna operacja może umieścić w nim kilka elementów naraz.
+The current contents available to paste. A single copy operation can put several items on the clipboard at once.
 
-**Sesja**
+**Session**
 
-Czas od uruchomienia Lazy Clipboard do zakończenia procesu aplikacji. Samo zawieszenie aplikacji przez iOS nie kończy sesji.
+The time from launching Lazy Clipboard until the app process ends. A session continues while iOS suspends the app.
 
-**Historia**
+**History**
 
-Lista **kopii** z bieżącej **sesji** w kolejności kopiowania. Pełna historia obejmuje również kopie nadpisane przed powrotem do aplikacji.
+The list of **copies** from the current **session** in the order you made them. A complete history includes copies overwritten before you returned to the app.
 
-**Duplikat**
+**Duplicate**
 
-Osobna **kopia** o takiej samej treści jak wcześniejsza. Ponowne odczytanie tej samej **kopii** nie tworzy duplikatu.
+A separate **copy** with the same contents as an earlier one. Reading the same **copy** again does not create a duplicate.
 
-**Retencja kopii**
+**Retention period**
 
-Maksymalny okres przechowywania **kopii** liczony od umieszczenia jej w **schowku**. Każdy **duplikat** ma własny termin wygaśnięcia.
+The maximum time the app can keep a **copy**, measured from when it was placed on the **clipboard**. Each **duplicate** has its own expiration time.

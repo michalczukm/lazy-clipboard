@@ -2,7 +2,7 @@ import Foundation
 
 struct Trial {
     enum Marker: String, CaseIterable {
-        case alpha = "alfa"
+        case alpha = "alpha"
         case link = "https://example.org"
         case gamma = "gamma"
     }

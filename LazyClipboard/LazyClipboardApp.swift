@@ -35,7 +35,7 @@ private struct TrialView: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(dark ? "Włącz jasny motyw" : "Włącz ciemny motyw")
+                    .accessibilityLabel(dark ? "Switch to light mode" : "Switch to dark mode")
                 }
                 if scenePhase == .active, !trial.isOverdue() {
                     VStack(alignment: .leading, spacing: 12) {
@@ -63,7 +63,7 @@ private struct TrialView: View {
                         }
                     }
                     controls
-                    Label("Na próbę masz 2 minuty. Kopie pozostają tylko w RAM do 72 godzin. iOS nie podaje czasu kopiowania, więc wpis może wygasnąć do 2 minut wcześniej. Nowa próba zeruje wynik.", systemImage: "lock")
+                    Label("You have 2 minutes to finish the trial. The app keeps each entry only in RAM for up to 72 hours after you copy it. iOS doesn’t report the exact copy time, so entries may expire up to 2 minutes early. Starting a new trial clears the results.", systemImage: "lock")
                         .font(LazyTheme.caption)
                         .foregroundStyle(theme.muted)
                         .lineSpacing(2)
@@ -127,7 +127,7 @@ private struct TrialView: View {
                 .font(LazyTheme.semibold)
             Spacer(minLength: 0)
             if trial.phase == .finished {
-                Label("Kopia \(number)", systemImage: "checkmark.circle.fill")
+                Label("Copy \(number)", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(theme.accent)
             } else {
                 Text("\(number)").foregroundStyle(theme.muted)
@@ -144,36 +144,36 @@ private struct TrialView: View {
         switch trial.phase {
         case .idle:
             return (
-                "Test trzech kopii",
-                "Przygotuj w Notatkach trzy osobne wiersze z wartościami poniżej. Wróć tutaj i rozpocznij próbę."
+                "Test three copies",
+                "In Notes, put each value below on its own line. Then come back here and start the trial."
             )
         case .ready, .measuring:
             return (
-                "Teraz przejdź do Notatek",
-                "Odczekaj tam około 30 sekund. Skopiuj po kolei każdy wiersz osobno. Po trzeciej kopii wróć tutaj. Jeśli iOS zapyta o wklejenie z Notatek, zezwól na nie."
+                "Switch to Notes",
+                "Wait about 30 seconds in Notes. Copy the lines one at a time, in order. Return here after the third copy. If iOS asks, allow pasting from Notes."
             )
         case .expired:
             return (
-                "Czas próby minął",
-                "Rozpocznij nową próbę i wróć do aplikacji w ciągu dwóch minut."
+                "Trial timed out",
+                "Start a new trial and return to the app within 2 minutes."
             )
         case .finished where trial.expiredCount > 0:
             if trial.readings.isEmpty {
-                return ("Wynik wygasł", "Wszystkie wpisy wygasły. Możesz powtórzyć próbę.")
+                return ("Results expired", "All entries have expired. You can repeat the trial.")
             }
-            return ("Część wyniku wygasła", "Widać tylko niewygasłe kopie. Numery zachowują pierwotną kolejność.")
+            return ("Some entries expired", "The remaining copies keep their original numbers.")
         case .finished where trial.complete:
             return (
-                "Odczytano wszystkie trzy",
-                "Kolejność się zgadza. Pojedyncza udana próba nie gwarantuje zapisu każdej przyszłej kopii."
+                "All three copies matched",
+                "The app read all three lines in order. It may still miss copies in future trials."
             )
         case .finished where trial.readings.isEmpty:
             return (
-                "Brak odczytów",
-                "Sprawdź zgodę na wklejanie i treść kopiowanych wierszy."
+                "No copies recognized",
+                "Check that you allowed pasting from Notes and copied each test line separately."
             )
         case .finished:
-            return ("Wynik próby", "Poniżej widać wszystkie rozpoznane kopie, także powtórzenia. Ich kolejność lub liczba różni się od wzorca.")
+            return ("Trial results", "These are all the copies the app recognized, including duplicates. The count or order differs from the test sequence.")
         }
     }
 
@@ -186,7 +186,7 @@ private struct TrialView: View {
                 trial.start(revision: UIPasteboard.general.changeCount, at: start)
             }
         } label: {
-            Text(trial.isRunning ? "Anuluj próbę" : (trial.phase == .idle ? "Rozpocznij próbę" : "Powtórz próbę"))
+            Text(trial.isRunning ? "Cancel trial" : (trial.phase == .idle ? "Start trial" : "Repeat trial"))
                 .font(LazyTheme.semibold)
                 .foregroundStyle(theme.onAction)
                 .padding(12)

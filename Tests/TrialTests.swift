@@ -17,7 +17,7 @@ final class TrialTests: XCTestCase {
         var trial = Trial()
         trial.start(revision: 0)
         trial.didLeave()
-        trial.sample(revision: { 1 }) { ["alfa\n"] }
+        trial.sample(revision: { 1 }) { ["alpha\n"] }
         trial.sample(revision: { 2 }) { ["https://example.org/"] }
         trial.sample(revision: { 3 }) { ["gamma"] }
         trial.finish()
@@ -30,7 +30,7 @@ final class TrialTests: XCTestCase {
         var trial = Trial()
         trial.start(revision: 0, at: start)
         trial.didLeave()
-        trial.sample(revision: { 1 }, now: { start + .seconds(119) }) { ["alfa"] }
+        trial.sample(revision: { 1 }, now: { start + .seconds(119) }) { ["alpha"] }
         trial.sample(revision: { 2 }, now: { start + .seconds(120) }) {
             XCTFail("Attempted to read after expiry")
             return nil
@@ -64,7 +64,7 @@ final class TrialTests: XCTestCase {
         var trial = Trial()
         trial.start(revision: 0)
         trial.didLeave()
-        trial.sample(revision: { 1 }) { ["alfa", "https://example.org", "gamma"] }
+        trial.sample(revision: { 1 }) { ["alpha", "https://example.org", "gamma"] }
         trial.sample(revision: { 2 }) { ["https://example.org/private"] }
         trial.sample(revision: { 3 }) { nil }
         XCTAssertEqual(trial.readings, [])
@@ -79,7 +79,7 @@ final class TrialTests: XCTestCase {
         trial.start(revision: 0)
         trial.didLeave()
         trial.sample(revision: { 1 }) { ["gamma"] }
-        trial.sample(revision: { 2 }) { ["alfa"] }
+        trial.sample(revision: { 2 }) { ["alpha"] }
         trial.sample(revision: { 3 }) { ["https://example.org"] }
         trial.finish()
         XCTAssertFalse(trial.complete)
@@ -105,7 +105,7 @@ final class TrialTests: XCTestCase {
         trial.start(revision: 0, at: start)
         trial.didLeave()
         trial.sample(revision: { 0 }, now: { start + .seconds(10) }) { nil }
-        trial.sample(revision: { 1 }, now: { start + .seconds(20) }) { ["alfa"] }
+        trial.sample(revision: { 1 }, now: { start + .seconds(20) }) { ["alpha"] }
         trial.sample(revision: { 1 }, now: { start + .seconds(40) }) { nil }
         trial.sample(revision: { 2 }, now: { start + .seconds(70) }) { ["gamma"] }
         trial.finish()
@@ -125,7 +125,7 @@ final class TrialTests: XCTestCase {
         trial.start(revision: 0, at: start)
         trial.didLeave()
         trial.sample(revision: { 1 }, now: { start + .seconds(1) }) { ["gamma"] }
-        trial.sample(revision: { 2 }, now: { start + .seconds(2) }) { ["alfa"] }
+        trial.sample(revision: { 2 }, now: { start + .seconds(2) }) { ["alpha"] }
         trial.sample(revision: { 3 }, now: { start + .seconds(3) }) { ["https://example.org"] }
         trial.sample(revision: { 4 }, now: { start + .seconds(4) }) { ["gamma"] }
         trial.finish()
@@ -139,7 +139,7 @@ final class TrialTests: XCTestCase {
         var trial = Trial()
         trial.start(revision: 0, at: start)
         trial.didLeave()
-        trial.sample(revision: { 1 }, now: { start + .seconds(5) }) { ["alfa"] }
+        trial.sample(revision: { 1 }, now: { start + .seconds(5) }) { ["alpha"] }
         trial.sample(revision: { 2 }, now: { start + .seconds(10) }) { ["gamma"] }
         XCTAssertEqual(trial.nextDeadline, start + .seconds(120))
         trial.finish()
@@ -165,9 +165,9 @@ final class TrialTests: XCTestCase {
         trial.didLeave()
         trial.sample(revision: { 1 }, now: { now }) {
             now += .seconds(15)
-            return ["alfa"]
+            return ["alpha"]
         }
-        trial.sample(revision: { 2 }, now: { now + .seconds(5) }) { ["alfa"] }
+        trial.sample(revision: { 2 }, now: { now + .seconds(5) }) { ["alpha"] }
         trial.finish()
         XCTAssertEqual(trial.nextDeadline, start + threeDays)
         trial.expireIfNeeded(at: start + threeDays)
@@ -195,7 +195,7 @@ final class TrialTests: XCTestCase {
         var trial = Trial()
         trial.start(revision: 0, at: start)
         trial.didLeave()
-        trial.sample(revision: { 1 }, now: { start + .seconds(1) }) { ["alfa"] }
+        trial.sample(revision: { 1 }, now: { start + .seconds(1) }) { ["alpha"] }
         trial.sample(revision: { 2 }, now: { start + .seconds(2) }) { ["gamma"] }
         trial.sample(revision: { 3 }, now: { start + .seconds(3) }) { ["gamma"] }
         trial.finish()
@@ -214,12 +214,12 @@ final class TrialTests: XCTestCase {
         var trial = Trial()
         trial.start(revision: 0, at: start)
         trial.didLeave()
-        trial.sample(revision: { 1 }, now: { start + .seconds(1) }) { ["alfa"] }
+        trial.sample(revision: { 1 }, now: { start + .seconds(1) }) { ["alpha"] }
         trial.sample(revision: { 1 }, now: { start + .seconds(2) }) {
             XCTFail("Already captured this change")
             return nil
         }
-        trial.sample(revision: { 2 }, now: { start + .seconds(3) }) { ["alfa"] }
+        trial.sample(revision: { 2 }, now: { start + .seconds(3) }) { ["alpha"] }
         trial.finish()
         XCTAssertEqual(trial.readings, [.alpha, .alpha])
         XCTAssertEqual(trial.entries.map(\.position), [1, 2])

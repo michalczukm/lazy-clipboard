@@ -1,9 +1,13 @@
-# Prywatność schowka
+# Language
 
-Odczytaną treść schowka i historię przechowuj wyłącznie w RAM procesu Lazy Clipboard. Nigdy nie zapisuj ich w żadnym innym miejscu ani nie wysyłaj poza proces. Zakaz dotyczy również zapisu tymczasowego, zaszyfrowanego, w usługach systemowych i w chmurze. Obowiązuje także podczas prac nad projektem i diagnostyki.
+Write all project documentation in English, including the README, glossary, and Kanban cards. Use English for all app UI text and accessibility labels. Keep examples and quoted button labels in sync with the app.
 
-Używaj syntetycznych danych testowych. Chroń treść schowka przed utrwaleniem w logach, raportach, zrzutach ekranu i podglądzie aplikacji w iOS.
+# Clipboard privacy
+
+Keep clipboard contents read by Lazy Clipboard and all clipboard history exclusively in the Lazy Clipboard process’s RAM. Never store them anywhere else or send them outside the process. This includes temporary or encrypted storage, system services, and cloud services. These rules also apply during development and diagnostics.
+
+Use synthetic test data. Keep clipboard contents out of logs, reports, screenshots, and iOS app switcher previews.
 
 # GitHub
 
-`origin` wskazuje na publiczne repozytorium [michalczukm/lazy-clipboard](https://github.com/michalczukm/lazy-clipboard). Domyślna gałąź to `main`.
+`origin` points to the public [michalczukm/lazy-clipboard](https://github.com/michalczukm/lazy-clipboard) repository. The default branch is `main`.
